@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | {{ company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner reveal-section">
+    <div class="container" data-animate="slide-up">
+        <p class="eyebrow">About</p>
+        <h1>{{ page_title }}</h1>
+        <p>We partner with businesses that need practical IT solutions, not unnecessary complexity.</p>
+    </div>
+</section>
+
+<section class="section reveal-section">
+    <div class="container two-column">
+        <div class="info-card interactive-card" data-animate="slide-up">
+            <h2>Our mission</h2>
+            <p>Deliver reliable digital products and technical systems that help teams stay secure, productive, and ready to scale.</p>
+        </div>
+        <div class="info-card interactive-card" data-animate="slide-left">
+            <h2>How we work</h2>
+            <p>We focus on clear communication, maintainable code, sensible infrastructure, and support that continues after launch.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark reveal-section">
+    <div class="container">
+        <div class="section-heading" data-animate="slide-up">
+            <p class="eyebrow">Principles</p>
+            <h2>How we make technical decisions</h2>
+        </div>
+        <div class="card-grid card-grid-tight">
+            {% for principle in principles %}
+            <article class="info-card principle-card interactive-card" data-animate="zoom-in">
+                <h3>{{ principle }}</h3>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

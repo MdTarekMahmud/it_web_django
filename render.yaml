@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nexagrid-it
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "nexagrid-it.onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://nexagrid-it.onrender.com"

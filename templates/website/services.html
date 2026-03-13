@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | {{ company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner reveal-section">
+    <div class="container" data-animate="slide-up">
+        <p class="eyebrow">Services</p>
+        <h1>{{ page_title }}</h1>
+        <p>Flexible technical support and delivery for websites, apps, infrastructure, and security.</p>
+    </div>
+</section>
+
+<section class="section reveal-section">
+    <div class="container service-stack">
+        {% for group in service_groups %}
+        <article class="service-panel interactive-card" data-animate="slide-up">
+            <h2>{{ group.name }}</h2>
+            <p>{{ group.description }}</p>
+            <ul>
+                {% for item in group.items %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section section-dark reveal-section">
+    <div class="container split-band">
+        <div data-animate="slide-up">
+            <p class="eyebrow">Why Teams Choose Us</p>
+            <h2>Focused execution, not overcomplication.</h2>
+        </div>
+        <div class="bullet-list" data-animate="slide-left">
+            {% for point in service_points %}
+            <p>{{ point }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | {{ company_name }}{% endblock %}
+
+{% block content %}
+<section class="hero reveal-section">
+    <div class="hero-backdrop"></div>
+    <div class="container hero-shell">
+        <div class="hero-copy-block" data-animate="slide-up">
+            <p class="eyebrow">Mission-Critical IT Delivery</p>
+            <h1>{{ hero_title }}</h1>
+            <p class="hero-copy">{{ hero_intro }}</p>
+            <div class="hero-points">
+                {% for point in hero_points %}
+                <span>{{ point }}</span>
+                {% endfor %}
+            </div>
+            <div class="hero-actions">
+                <a class="button button-primary" href="{% url 'contact' %}">Request Proposal</a>
+                <a class="button button-secondary" href="{% url 'services' %}">View Capabilities</a>
+            </div>
+        </div>
+
+        <div class="hero-metrics" data-animate="slide-left">
+            <div class="hero-showcase interactive-card">
+                <div class="showcase-orbit"></div>
+                <div class="showcase-grid">
+                    <div class="showcase-panel">
+                        <span>Infrastructure</span>
+                        <strong>Cloud-ready</strong>
+                    </div>
+                    <div class="showcase-panel">
+                        <span>Security</span>
+                        <strong>Protected by design</strong>
+                    </div>
+                    <div class="showcase-panel showcase-panel-wide">
+                        <span>Delivery</span>
+                        <strong>Built for fast-moving teams</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section reveal-section">
+    <div class="container">
+        <div class="section-heading" data-animate="slide-up">
+            <p class="eyebrow">Capabilities</p>
+            <h2>Designed for high-demand operations</h2>
+        </div>
+        <div class="card-grid">
+            {% for service in services %}
+            <article class="info-card interactive-card" data-animate="slide-up">
+                <p class="card-meta">{{ service.meta }}</p>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark reveal-section">
+    <div class="container split-band">
+        <div data-animate="slide-up">
+            <p class="eyebrow">Execution Model</p>
+            <h2>We keep delivery disciplined.</h2>
+        </div>
+        <div class="bullet-list" data-animate="slide-left">
+            {% for highlight in highlights %}
+            <p>{{ highlight }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section reveal-section">
+    <div class="container stats-grid">
+        {% for stat in stats %}
+        <article class="stat-card interactive-card" data-animate="zoom-in">
+            <strong>{{ stat.value }}</strong>
+            <p>{{ stat.label }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section reveal-section">
+    <div class="container">
+        <div class="section-heading" data-animate="slide-up">
+            <p class="eyebrow">Process</p>
+            <h2>A practical path from idea to stable operations</h2>
+        </div>
+        <div class="timeline-grid">
+            {% for step in process_steps %}
+            <article class="timeline-step interactive-card" data-animate="slide-up">
+                <span class="step-number">0{{ forloop.counter }}</span>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

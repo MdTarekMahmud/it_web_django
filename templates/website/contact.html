@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | {{ company_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner reveal-section">
+    <div class="container" data-animate="slide-up">
+        <p class="eyebrow">Contact</p>
+        <h1>{{ page_title }}</h1>
+        <p>Tell us what you want to build, improve, or secure.</p>
+    </div>
+</section>
+
+<section class="section reveal-section">
+    <div class="container two-column">
+        <div class="info-card interactive-card" data-animate="slide-up">
+            <h2>Get in touch</h2>
+            <p>Email: {{ email }}</p>
+            <p>Phone: {{ phone }}</p>
+            <div class="contact-points">
+                {% for point in contact_points %}
+                <p>{{ point }}</p>
+                {% endfor %}
+            </div>
+        </div>
+        <form class="info-card contact-form interactive-card" data-animate="slide-left">
+            <h2>Project inquiry</h2>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Your email">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Tell us about your project"></textarea>
+            <button class="button button-primary" type="button">Send Request</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
